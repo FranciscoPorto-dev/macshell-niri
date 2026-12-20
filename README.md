@@ -32,6 +32,19 @@ dispatch would run, without running them.
   monitors), `inotify-tools` (Trash), `wtype` (menu shortcuts), `python-numpy` (UI sounds), NetworkManager, BlueZ,
   PipeWire / WirePlumber. See [upstream's requirements](https://github.com/0-ss/MacShell#requirements) for the full list.
 
+## Tested on
+
+| | |
+|---|---|
+| Distribution | CachyOS (Arch-based), kernel 7.3 |
+| niri | 26.04 |
+| Quickshell | 0.3.2 |
+| Qt | 6.12 |
+| GPU | NVIDIA GeForce RTX 4060 Ti, driver 620 |
+
+Other distributions should work as long as niri and Quickshell are recent enough; the package names in this README
+are Arch's. If something breaks on yours, please open an issue with your distribution and these versions.
+
 ## Install
 
 ```sh
