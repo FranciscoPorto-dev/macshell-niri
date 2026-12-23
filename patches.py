@@ -89,7 +89,37 @@ patch("MacLock/lock-via-ipc.sh", "set -u\n",
       "set -u\nPATH=\"$HOME/.config/quickshell/MacLock/compat:$PATH\"; export PATH\n"
       "[ -f \"$HOME/.config/macshell/env\" ] && { set -a; . \"$HOME/.config/macshell/env\"; set +a; }\n")
 
-# ── 6. wording ──
+# ── 6. fonts ──
+# Upstream names the bundled Open Runde directly in places (all bold text, menu titles, the lock screen) and turns Inter
+# back into it: let everything follow the font setting. The default look is the same.
+for f in ("MacBar", "MacDock", "MacWidgets", "AboutApp"):
+    font = "fam" if f == "AboutApp" else "fontFamily"
+    patch(f"MacShell/{f}.qml",
+          'boldFontFamily: hub && hub.boldFontFamily ? hub.boldFontFamily : "Open Runde Semibold"',
+          f'boldFontFamily: {font} !== "Open Runde" ? {font} : (hub && hub.boldFontFamily ? hub.boldFontFamily : "Open Runde Semibold")')
+for f in ("MacBar", "MacDock"):
+    patch(f"MacShell/{f}.qml", '    onFontFamilyChanged: if (fontFamily.indexOf("Inter") === 0) fontFamily = "Open Runde"\n', "")
+patch("MacShell/MacBar.qml", 'Font.Normal), "Open Runde")', "Font.Normal), root.fontFamily)")
+patch("MacShell/MacBar.qml", 'Fonts.forWeight(Font.Normal, "Open Runde")', "Fonts.forWeight(Font.Normal, root.fontFamily)", count=-1)
+# the menu bar clock: semibold only in Open Runde; other fonts get the regular weight macOS uses, 2 px larger
+patch("MacShell/MacBar.qml",
+      """                                text: root.clockText
+                                color: bpal.fg
+                                font.family: Fonts.forWeight(Font.DemiBold, root.boldFontFamily)
+                                font.pixelSize: 14
+                                font.weight: Font.DemiBold
+""",
+      """                                text: root.clockText
+                                color: bpal.fg
+                                font.family: root.boldFontFamily
+                                font.pixelSize: root.fontFamily === "Open Runde" ? 14 : 16
+                                font.weight: root.fontFamily === "Open Runde" ? Font.DemiBold : Font.Normal
+""")
+# the lock screen has no font setting of its own: MACLOCK_FONT in ~/.config/macshell/env
+patch("MacLock/LockScreen.qml", 'readonly property string fam: "Open Runde"',
+      'readonly property string fam: Quickshell.env("MACLOCK_FONT") || "Open Runde"')
+
+# ── 7. wording ──
 patch("MacShell/MacBar.qml", 'mi("Reload Hyprland Config"', 'mi("Reload niri Config"', required=False)
 
 if failed:

@@ -90,6 +90,9 @@ The include is loaded last, so these replace your own binds on the same keys.
   switcher previews show app icons, and the Liquid Glass refracts your wallpaper and the desktop widgets rather than the
   windows behind it. `MACSHELL_NIRI_CAPTURE=1` (in `~/.config/macshell/env`) tries window capture anyway, for when niri
   gains it.
+- **Font.** Every text follows the font setting (upstream keeps its rounded Open Runde for bold text). For a flat, more
+  macOS-like face set `"fontFamily": "Inter"` in `~/.config/macbar/settings.json` with the shell stopped, and
+  `export MACLOCK_FONT=Inter` in `~/.config/macshell/env` for the lock screen.
 - **The Dock auto-hides** and slides up at the bottom edge. Upstream's default, "hide while a tiled window is open",
   would hide it all the time on a tiling compositor. Settings → Desktop & Dock can make it always visible.
 - **Minimize** moves the window to the empty workspace at the end (niri has no hidden workspaces).
